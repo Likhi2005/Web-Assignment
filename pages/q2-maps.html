@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q.2 - Maps</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .map-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .map-section {
+            text-align: center;
+        }
+
+        .map-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px;
+        }
+
+        .map-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .map-placeholder {
+            background: linear-gradient(135deg, #e0e7ff 0%, #f5f7ff 100%);
+            padding: 40px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            margin: 15px 0;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            color: #667eea;
+        }
+
+        .state-links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .state-link {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+
+        .state-link:hover {
+            background-color: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .country-item {
+            background-color: #f0f0f0;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #ddd;
+        }
+
+        .country-item:hover {
+            background-color: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← Back to Home</a>
+
+    <div class="page-header">
+        <h1>Q.2: India and World Maps</h1>
+        <p>Click on maps to explore regions and countries</p>
+    </div>
+
+    <div class="page-content">
+        <div class="map-container">
+            <div class="map-section">
+                <h2>India Map</h2>
+                <button class="map-button" onclick="showIndiaMap()">Open India Map</button>
+                <div id="indiaMapArea" style="display:none;">
+                    <img src="../images/india.png" alt="Map of India" class="map-image" style="width: 100%; max-width: 500px; margin: 15px 0; border: 2px solid #667eea; border-radius: 8px;">
+                    <div class="state-links" id="stateLinks"></div>
+                </div>
+            </div>
+
+            <div class="map-section">
+                <h2>World Map</h2>
+                <button class="map-button" onclick="showWorldMap()">Open World Map</button>
+                <div id="worldMapArea" style="display:none;">
+                    <img src="../images/world.png" alt="World Map" class="map-image" style="width: 100%; max-width: 500px; margin: 15px 0; border: 2px solid #667eea; border-radius: 8px; cursor: pointer;" onclick="showCountries()">
+                    <p style="text-align: center; color: #667eea; cursor: pointer; margin: 10px 0;" onclick="showCountries()"><strong>Click map to see countries list</strong></p>
+                    <div class="countries-grid" id="countriesGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box" id="infoSection" style="display:none;">
+            <h3 id="infoTitle"></h3>
+            <p id="infoText"></p>
+        </div>
+
+        <div class="info-box" style="margin-top: 20px; display:block;">
+            <h3>📍 About Maps</h3>
+            <p><strong>India Map:</strong> Shows the geographical layout of Indian states. Click on any state name to see detailed information about its location, culture, and economy.</p>
+            <p><strong>World Map:</strong> Shows the global map with different countries. Click the map or the button to see a list of major countries with their descriptions.</p>
+        </div>
+    </div>
+
+    <script>
+        const states = [
+            { name: 'Andhra Pradesh', info: 'Andhra Pradesh is located in South India. The state is known for its IT industry, agriculture, and historical monuments. Hyderabad is a major tech hub for India.' },
+            { name: 'Delhi', info: 'Delhi is the capital of India and the center of political power. It is rich in historical heritage with landmarks like Red Fort, India Gate, and Jama Masjid. Delhi is a major commercial and cultural center.' },
+            { name: 'Gujarat', info: 'Gujarat is located in Western India and is known for its textile industry, diamond cutting, and agriculture. The state has strong entrepreneurial spirit and is home to Mahatma Gandhi\'s birthplace.' },
+            { name: 'Karnataka', info: 'Karnataka is known as the IT hub of India with Bangalore as its capital. The state hosts numerous tech companies, coffee plantations, and has a strong manufacturing industry.' },
+            { name: 'Maharashtra', info: 'Maharashtra is the most developed state in India, home to the financial capital Mumbai. It is known for the film industry (Bollywood), IT sector, and diverse culture.' },
+            { name: 'Tamil Nadu', info: 'Tamil Nadu is located in South India and is known for its Dravidian culture, ancient temples, textiles, and literature. Chennai is the capital and a major industrial hub.' },
+            { name: 'Telangana', info: 'Telangana is a young state formed in 2014. Hyderabad is the capital and is a growing tech center in India. The state has significant IT and pharma industries.' },
+            { name: 'Uttar Pradesh', info: 'Uttar Pradesh is the most populous state in India. It contains major historical sites like the Taj Mahal and is an important agricultural and industrial region.' },
+            { name: 'West Bengal', info: 'West Bengal is known for its literary and cultural contributions to Indian history. Kolkata is the capital and is known as the City of Joy. The state played a major role in Indian independence.' },
+            { name: 'Kerala', info: 'Kerala is located in South India and is known as "God\'s Own Country" for its natural beauty. It has the highest literacy rate in India and is famous for spices and backwaters.' }
+        ];
+
+        const countries = [
+            'India', 'China', 'Japan', 'USA', 'Germany', 'France',
+            'Brazil', 'Australia', 'Canada', 'Russia', 'UK', 'Italy'
+        ];
+
+        function showIndiaMap() {
+            const mapArea = document.getElementById('indiaMapArea');
+            const stateLinks = document.getElementById('stateLinks');
+
+            if (mapArea.style.display === 'none') {
+                mapArea.style.display = 'block';
+                stateLinks.innerHTML = states.map(state =>
+                    `<div class="state-link" onclick="showStateInfo('${state.name}', '${state.info}')">${state.name}</div>`
+                ).join('');
+            } else {
+                mapArea.style.display = 'none';
+            }
+        }
+
+        function showWorldMap() {
+            const mapArea = document.getElementById('worldMapArea');
+            if (mapArea.style.display === 'none') {
+                mapArea.style.display = 'block';
+            } else {
+                mapArea.style.display = 'none';
+            }
+        }
+
+        function showCountries() {
+            const grid = document.getElementById('countriesGrid');
+            grid.innerHTML = countries.map(country =>
+                `<div class="country-item" onclick="showCountryInfo('${country}')">${country}</div>`
+            ).join('');
+        }
+
+        function showStateInfo(name, info) {
+            const section = document.getElementById('infoSection');
+            document.getElementById('infoTitle').textContent = name;
+            document.getElementById('infoText').textContent = info;
+            section.style.display = 'block';
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showCountryInfo(country) {
+            const infos = {
+                'India': 'India is a South Asian country, the world\'s largest democracy with a population over 1.3 billion. Known for its diversity, technology sector, and rich cultural heritage.',
+                'China': 'China is the most populous country in the world. It is a major global economic power known for manufacturing, technology, and the Great Wall.',
+                'USA': 'United States is a developed nation known as a global superpower. It leads in technology, entertainment, and has the world\'s largest economy.',
+                'Japan': 'Japan is an island nation in East Asia known for technology, automotive industry, anime, and traditional culture. It is highly developed and technologically advanced.'
+            };
+
+            showStateInfo(country, infos[country] || `${country} is an important country with unique culture and economy.`);
+        }
+    </script>
+</body>
+</html>

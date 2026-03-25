@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q.9 - Frame Layouts</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .frame-layouts {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .layout-example {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .layout-example h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .frame-diagram {
+            border: 2px solid #333;
+            margin: 15px 0;
+            background: white;
+        }
+
+        /* Layout A - Three columns top, full width bottom */
+        .layout-a {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: 80px 80px;
+            gap: 2px;
+            padding: 2px;
+            background: #333;
+            min-height: 200px;
+        }
+
+        .layout-a > :nth-child(1) { grid-column: 1 / 2; grid-row: 1; }
+        .layout-a > :nth-child(2) { grid-column: 2 / 3; grid-row: 1; }
+        .layout-a > :nth-child(3) { grid-column: 3 / 4; grid-row: 1; }
+        .layout-a > :nth-child(4) { grid-column: 1 / 4; grid-row: 2; }
+
+        /* Layout B - Two columns top, three columns bottom */
+        .layout-b {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 70px 70px;
+            gap: 2px;
+            padding: 2px;
+            background: #333;
+            min-height: 200px;
+        }
+
+        .layout-b > :nth-child(1) { grid-column: 1 / 2; grid-row: 1; }
+        .layout-b > :nth-child(2) { grid-column: 2 / 3; grid-row: 1; }
+        .layout-b > :nth-child(3) { grid-column: 1 / 2; grid-row: 2; }
+        .layout-b > :nth-child(4) { grid-column: 2 / 3; grid-row: 2; }
+
+        /* Layout C - One full width top, four columns bottom */
+        .layout-c {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            grid-template-rows: 70px 70px;
+            gap: 2px;
+            padding: 2px;
+            background: #333;
+            min-height: 200px;
+        }
+
+        .layout-c > :nth-child(1) { grid-column: 1 / 5; grid-row: 1; }
+        .layout-c > :nth-child(2) { grid-column: 1 / 2; grid-row: 2; }
+        .layout-c > :nth-child(3) { grid-column: 2 / 3; grid-row: 2; }
+        .layout-c > :nth-child(4) { grid-column: 3 / 4; grid-row: 2; }
+        .layout-c > :nth-child(5) { grid-column: 4 / 5; grid-row: 2; }
+
+        /* Layout D - Large left, two stacked right */
+        .layout-d {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            grid-template-rows: 90px 90px;
+            gap: 2px;
+            padding: 2px;
+            background: #333;
+            min-height: 220px;
+        }
+
+        .layout-d > :nth-child(1) { grid-column: 1 / 2; grid-row: 1 / 3; }
+        .layout-d > :nth-child(2) { grid-column: 2 / 3; grid-row: 1; }
+        .layout-d > :nth-child(3) { grid-column: 2 / 3; grid-row: 2; }
+
+        /* Layout E - Multiple columns mixed */
+        .layout-e {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            grid-template-rows: 60px 60px;
+            gap: 2px;
+            padding: 2px;
+            background: #333;
+            min-height: 180px;
+        }
+
+        .layout-e > :nth-child(1) { grid-column: 1 / 2; grid-row: 1; }
+        .layout-e > :nth-child(2) { grid-column: 2 / 3; grid-row: 1; }
+        .layout-e > :nth-child(3) { grid-column: 3 / 4; grid-row: 1; }
+        .layout-e > :nth-child(4) { grid-column: 1 / 3; grid-row: 2; }
+        .layout-e > :nth-child(5) { grid-column: 3 / 5; grid-row: 2; }
+
+        .frame-cell {
+            background-color: white;
+            border: 2px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← Back to Home</a>
+
+    <div class="page-header">
+        <h1>Q.9: Different Frame Layouts</h1>
+        <p>Examples of various HTML frame layouts using CSS Grid</p>
+    </div>
+
+    <div class="page-content">
+        <p><strong>Note:</strong> Frame layouts show different grid and column arrangements for page layouts. These diagrams illustrate various frame format combinations:</p>
+
+        <div class="frame-layouts">
+            <!-- Layout A -->
+            <div class="layout-example">
+                <h3>a) Three Columns (Top) + Full Width (Bottom)</h3>
+                <div class="frame-diagram layout-a">
+                    <div class="frame-cell">Frame 1</div>
+                    <div class="frame-cell">Frame 2</div>
+                    <div class="frame-cell">Frame 3</div>
+                    <div class="frame-cell">Frame 4</div>
+                </div>
+            </div>
+
+            <!-- Layout B -->
+            <div class="layout-example">
+                <h3>b) Two Columns (Top) + Two Columns (Bottom)</h3>
+                <div class="frame-diagram layout-b">
+                    <div class="frame-cell">Frame 1</div>
+                    <div class="frame-cell">Frame 2</div>
+                    <div class="frame-cell">Frame 3</div>
+                    <div class="frame-cell">Frame 4</div>
+                </div>
+            </div>
+
+            <!-- Layout C -->
+            <div class="layout-example">
+                <h3>c) Full Width (Top) + Four Columns (Bottom)</h3>
+                <div class="frame-diagram layout-c">
+                    <div class="frame-cell">Frame 1</div>
+                    <div class="frame-cell">Frame 2</div>
+                    <div class="frame-cell">Frame 3</div>
+                    <div class="frame-cell">Frame 4</div>
+                    <div class="frame-cell">Frame 5</div>
+                </div>
+            </div>
+
+            <!-- Layout D -->
+            <div class="layout-example">
+                <h3>d) Large Left Column + Two Stacked Right Columns</h3>
+                <div class="frame-diagram layout-d">
+                    <div class="frame-cell">Frame 1</div>
+                    <div class="frame-cell">Frame 2</div>
+                    <div class="frame-cell">Frame 3</div>
+                </div>
+            </div>
+
+            <!-- Layout E -->
+            <div class="layout-example">
+                <h3>e) Complex Layout - Mixed Columns</h3>
+                <div class="frame-diagram layout-e">
+                    <div class="frame-cell">Frame 1</div>
+                    <div class="frame-cell">Frame 2</div>
+                    <div class="frame-cell">Frame 3</div>
+                    <div class="frame-cell">Frame 4</div>
+                    <div class="frame-cell">Frame 5</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box" style="margin-top: 30px;">
+            <h3>📝 Frame Layouts Information</h3>
+            <p><strong>Frame Layouts</strong> demonstrate different ways to divide a web page into sections. The diagrams above show various grid arrangements:</p>
+            <ul style="margin-left: 20px;">
+                <li><strong>Layout A:</strong> Navigation or header spans full width, content below uses three columns</li>
+                <li><strong>Layout B:</strong> Balanced two-column layouts on both rows</li>
+                <li><strong>Layout C:</strong> Single banner on top, multi-column content below</li>
+                <li><strong>Layout D:</strong> Sidebar layout with main content on left, supplementary content on right</li>
+                <li><strong>Layout E:</strong> Mixed layout combining different column arrangements</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>Note:</strong> HTML &lt;frameset&gt; tag is deprecated in HTML5. Modern layouts use CSS Grid, Flexbox, or semantic HTML elements.</p>
+        </div>
+    </div>
+</body>
+</html>

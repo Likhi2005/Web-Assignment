@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q.7 - Text Formatting</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .formatting-examples {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .format-box {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .format-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .format-box code {
+            background-color: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .example {
+            background-color: white;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← Back to Home</a>
+
+    <div class="page-header">
+        <h1>Q.7: HTML Text Formatting Tags</h1>
+        <p>Examples of various text formatting options</p>
+    </div>
+
+    <div class="page-content">
+        <div class="formatting-examples">
+            <!-- Superscript -->
+            <div class="format-box">
+                <h3>a) Superscript</h3>
+                <p><code>&lt;sup&gt;</code> tag is used to display superscript text (raised text above the normal line).</p>
+                <div class="example">
+                    <p><strong>Example:</strong> E = mc<sup>2</sup></p>
+                    <p>The formula for compound interest is: A = P(1 + r/100)<sup>n</sup></p>
+                    <p>Water formula: H<sup>2</sup>O</p>
+                    <p>Markdown syntax: This is a footnote<sup>[1]</sup></p>
+                </div>
+            </div>
+
+            <!-- Subscript -->
+            <div class="format-box">
+                <h3>b) Subscript</h3>
+                <p><code>&lt;sub&gt;</code> tag is used to display subscript text (lower text below the normal line).</p>
+                <div class="example">
+                    <p><strong>Example:</strong> The chemical formula of methane is CH<sub>4</sub></p>
+                    <p>In mathematics: x<sub>1</sub>, x<sub>2</sub>, x<sub>n</sub></p>
+                    <p>Logarithm: log<sub>10</sub>(x) = 2</p>
+                    <p>Array indexing: array<sub>0</sub>, array<sub>i</sub>, array<sub>n-1</sub></p>
+                </div>
+            </div>
+
+            <!-- Strikethrough -->
+            <div class="format-box">
+                <h3>c) Strikethrough</h3>
+                <p><code>&lt;del&gt;</code> or <code>&lt;s&gt;</code> tag is used to display strikethrough text (text with a line through it).</p>
+                <div class="example">
+                    <p><strong>Example:</strong> <s>Old price: $100</s> New price: $75</p>
+                    <p><del>This is deleted content</del> and this is correct.</p>
+                    <p>Original: <s>Closed</s> Now Open for business.</p>
+                    <p><del>Incorrect statement</del> Correct statement here.</p>
+                </div>
+            </div>
+
+            <!-- Strong (Super Bold) -->
+            <div class="format-box">
+                <h3>d) Super Bold / Strong Emphasis</h3>
+                <p><code>&lt;strong&gt;</code> tag displays bold text with semantic importance. <code>&lt;b&gt;</code> displays bold text without semantic importance.</p>
+                <div class="example">
+                    <p><strong>Important:</strong> Always save your work regularly.</p>
+                    <p>This is <b>bold text</b> for visual emphasis.</p>
+                    <p><strong>Critical Note:</strong> <b>Do not delete system files.</b></p>
+                    <p>The <strong>deadline</strong> is <b>Friday</b>.</p>
+                </div>
+            </div>
+
+            <!-- Underline -->
+            <div class="format-box">
+                <h3>e) Underline (Alternative to &lt;u&gt;)</h3>
+                <p>Use <code>&lt;u&gt;</code> or <code style="text-decoration: underline;">CSS text-decoration: underline;</code> for underlined text.</p>
+                <div class="example">
+                    <p><u>This text is underlined using &lt;u&gt; tag</u></p>
+                    <p style="text-decoration: underline;">This text is underlined using CSS</p>
+                    <p><u>Important information</u> must be highlighted.</p>
+                    <p style="text-decoration: underline;">Underlined text using CSS property</p>
+                </div>
+            </div>
+
+            <!-- Combined Formatting -->
+            <div class="format-box">
+                <h3>Combined Formatting Examples</h3>
+                <div class="example">
+                    <p><strong><u>Very important message</u></strong> that needs attention.</p>
+                    <p>The equation <strong>x<sup>2</sup> + y<sup>2</sup> = z<sup>2</sup></strong> is <s>incorrect</s> <u>Pythagorean theorem</u>.</p>
+                    <p><b>Chemical Formula:</b> H<sub>2</sub>SO<sub>4</sub> (Sulfuric Acid)</p>
+                    <p><strong>Old price:</strong> <s>$99.99</s> <u>New price: $49.99</u></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
